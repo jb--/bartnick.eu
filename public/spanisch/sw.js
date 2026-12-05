@@ -1,5 +1,5 @@
 const cachePrefix = 'bartnick-spanisch-';
-const cacheName = cachePrefix + 'v1';
+const cacheName = cachePrefix + 'v2';
 const scope = self.registration.scope;
 const assets = [
   './',

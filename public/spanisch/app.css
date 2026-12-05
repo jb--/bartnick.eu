@@ -375,3 +375,12 @@ td { white-space: nowrap }
 @media (display-mode: standalone) {
   .install-help { display: none }
 }
+
+@media (max-width: 700px) and (max-height: 740px) {
+  .app-header { min-height: 3.8rem }
+  .quiz-intro { margin-bottom: .65rem; line-height: 1.35 }
+  .card-prompt { min-height: 9rem; gap: .55rem; padding: 1rem 1.2rem }
+  .card-content { padding: .9rem 1rem }
+  .card-example { margin-bottom: .75rem }
+  .message-area { min-height: 0; padding-block: .42rem }
+}
