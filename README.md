@@ -7,6 +7,7 @@ Statische Website, gehostet über GitHub Pages.
 - `public/` — die gesamte Site (wird 1:1 als Pages-Root ausgeliefert)
   - `index.html` — Startseite
   - `ben/`, `lio/` — Lernapps der Kinder
+  - `lengua/` — Quiz „Repaso de Lengua“ (4.º, Temas 2–4: Tildes, Demostrativos/Posesivos, Prefijos); eine Datei, ohne Abhängigkeiten
   - `lumpi/` — Kartenspiel
   - `redact/`, `highlight/` — client-side Screenshot-Tools
   - `flip7/` — Monte-Carlo-Analyse zum Kartenspiel Flip 7 (Datenquelle: `sim/flip7_sim.py`)
