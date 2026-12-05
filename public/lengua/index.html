@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repaso de Lengua</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for a nine-year-old: cheerful, tidy, encouraging
+   IDEA a Spanish school cuaderno de cuadrícula with coloured tab dividers per tema
+   PICTURE the large question card on grid paper; at home, three big tab cards
+   COLOUR white grid paper, navy ink, red for tildes, blue for demostrativos, mustard for prefijos
+   TYPE Baloo 2 + Nunito
+   LAYOUT one centred column up to 760px; on a phone the same column with full-width answer buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111827);--grid:light-dark(#dbe8f6,#1c2940);--ink:light-dark(#1b2333,#eef2f8);--soft:light-dark(#5b6476,#a9b3c6);--card:light-dark(#ffffff,#18233a);--line:light-dark(#c9d3e2,#2e3d5a);--red:light-dark(#d93a31,#ff6b61);--blue:light-dark(#2160c4,#6ea2ff);--mus:light-dark(#c98a00,#f5c040);--ok:light-dark(#1d7a46,#4fd18b);--okbg:light-dark(#e3f6ea,#123326);--no:light-dark(#b42318,#ff8a80);--nobg:light-dark(#fdeceb,#3a1a1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+body::before{content:"";position:fixed;top:0;bottom:0;left:max(10px,calc(50% - 420px));width:2px;background:var(--red);opacity:.55;pointer-events:none}
+main{max-width:760px;margin:0 auto;padding:20px max(16px,4vw) 48px;position:relative}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,7vw,50px);font-weight:800}
+h2{font-size:26px;font-weight:800}
+h3{font-size:20px;font-weight:800}
+.sub{color:var(--soft);margin:4px 0 22px;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabs{display:grid;gap:14px}
+.tab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-left:14px solid var(--c);border-radius:14px;padding:16px 18px;min-height:92px;transition:transform .15s}
+.tab:hover{transform:translateX(4px)}
+.tab .ic{width:54px;height:54px;border-radius:12px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 26px "Baloo 2",sans-serif}
+.tab p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.tab .best{font-weight:800;font-size:15px;white-space:nowrap;color:var(--c)}
+.t-A{--c:var(--red)}.t-B{--c:var(--blue)}.t-C{--c:var(--mus)}.t-M{--c:var(--ink)}
+.t-M .ic{color:var(--bg)}
+.chu{margin-top:34px;display:grid;gap:14px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h3{color:var(--c);margin-bottom:6px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.back{padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);font-weight:800;min-height:44px}
+.bar{flex:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.bar i{height:10px;border-radius:5px;background:var(--line)}
+.bar i.ok{background:var(--ok)}.bar i.no{background:var(--no)}.bar i.cur{background:var(--c)}
+.cnt{font-weight:800;white-space:nowrap}
+.q{background:var(--card);border:2px solid var(--line);border-top:10px solid var(--c);border-radius:16px;padding:20px clamp(16px,4vw,30px) 24px;box-shadow:0 4px 0 var(--line)}
+.tag{display:inline-block;font-weight:800;font-size:14px;color:var(--c);margin-bottom:6px}
+.prompt{font-size:19px;font-weight:800;margin:0 0 16px}
+.big{font:800 clamp(30px,8vw,48px)/1.15 "Baloo 2",sans-serif;text-align:center;margin:10px 0 22px;overflow-wrap:anywhere}
+.sent{font:700 clamp(21px,4.6vw,27px)/1.45 Nunito,sans-serif;text-align:center;margin:8px 0 22px}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--c);color:var(--c)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{min-height:56px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:800;font-size:19px;text-align:center}
+.opts.one .opt{text-align:left;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.no{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.toks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px}
+.toks .opt{min-height:48px;font-size:20px;padding:6px 12px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 18px}
+.lt{width:clamp(38px,9vw,54px);height:clamp(48px,11vw,64px);display:grid;place-items:center;font:800 clamp(26px,6vw,36px) "Baloo 2",sans-serif;border-radius:10px}
+.lt.c{color:var(--soft)}
+button.lt{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+button.lt.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+button.lt.no{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.grp{margin-bottom:14px}
+.grp b{display:block;margin-bottom:6px}
+.grp .opts{grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr))}
+.grp .opt{font-size:17px;min-height:48px}
+.go{display:block;width:100%;min-height:54px;margin-top:16px;border-radius:12px;background:var(--c);color:#fff;font:800 20px "Baloo 2",sans-serif}
+.t-M .go,.t-M.go{color:var(--bg)}
+.go:disabled{opacity:.4;cursor:default}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px;border:2px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.no{background:var(--nobg);border-color:var(--no)}
+.fb h3{color:inherit}.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--no)}
+.fb p{margin:6px 0 0}
+.syl{display:inline-block;font-weight:800;margin-right:6px;letter-spacing:.02em}
+.ton{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.mk{color:var(--red);font-weight:800}
+.dist{display:flex;align-items:center;gap:6px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.dist .me{font-weight:800;padding:4px 10px;border-radius:20px;background:var(--ink);color:var(--bg)}
+.dist i{font-style:normal;padding:4px 10px;border-radius:20px;border:2px dashed var(--line);color:var(--soft);font-weight:700;font-size:15px}
+.dist i.on{border:2px solid var(--c);background:var(--c);color:#fff}
+.dist s{width:18px;height:2px;background:var(--line);text-decoration:none}
+.end{text-align:center}
+.score{font:800 clamp(64px,16vw,96px)/1 "Baloo 2",sans-serif;color:var(--c);margin:10px 0}
+.stars{display:flex;gap:8px;justify-content:center;margin:6px 0 10px}
+.stars svg{width:52px;height:52px}
+.rev{text-align:left;margin-top:22px;display:grid;gap:10px}
+.rev .box{font-size:16px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.tab{grid-template-columns:auto minmax(0,1fr);}.tab .best{grid-column:2}.tab .ic{width:46px;height:46px}.row2{grid-template-columns:minmax(0,1fr)}body::before{display:none}}
+@media(prefers-reduced-motion:reduce){.tab{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"><h1>Repaso de Lengua</h1><p class="sub">4.º · Temas 2, 3 y 4</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ACC={'á':'a','é':'e','í':'i','ó':'o','ú':'u'};
+const strip=s=>s.replace(/[áéíóú]/g,c=>ACC[c]);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+/* ---------- Datos: Tema A, la tilde ---------- */
+const parse=sp=>{const p=sp.split('-'),ti=p.findIndex(x=>x[0]==='*'),syls=p.map(x=>x.replace('*','')),word=syls.join(''),fe=syls.length-ti;
+  return {word,syls,ti,tipo:fe===1?'aguda':fe===2?'llana':'esdrújula',plain:strip(word),tilde:/[áéíóú]/.test(word)}};
+const WORDS='can-*ción so-*fá ra-*tón ca-*fé ja-*bón a-*vión com-*pás ma-*má sa-*lón li-*món co-ra-*zón au-to-*bús bal-*cón ja-*más des-*pués me-lo-co-*tón re-*loj pa-*red ver-*dad a-*zul co-*mer ciu-*dad fe-*liz pa-*pel hos-pi-*tal a-ni-*mal co-*lor tam-*bor *ár-bol *lá-piz a-*zú-car *fá-cil *cés-ped *dé-bil *ál-bum *cár-cel *mó-vil *ú-til *fút-bol al-*mí-bar e-*xa-men *ca-sa *jo-ven *li-bro *mar-tes pe-*lo-ta *cri-sis ven-*ta-na za-*pa-to es-*cue-la *tre-nes *pá-ja-ro te-*lé-fo-no mur-*cié-la-go *sá-ba-do *mú-si-ca *lám-pa-ra *rá-pi-do *mé-di-co *plá-ta-no *pá-gi-na *brú-ju-la *cá-ma-ra *nú-me-ro *pár-pa-do *jó-ve-nes'.split(' ').map(parse);
+const PLUR=[['canción','canciones','canciónes','cancíones'],['ratón','ratones','ratónes','rátones'],['joven','jóvenes','jovenes','jovénes'],['examen','exámenes','examenes','examénes'],['árbol','árboles','arboles','árbols'],['lápiz','lápices','lapices','lápizes'],['avión','aviones','aviónes','avíones'],['camión','camiones','camiónes','cámiones'],['pared','paredes','parédes','pareds'],['reloj','relojes','relójes','relojs'],['origen','orígenes','origenes','origénes'],['autobús','autobuses','autobúses','autobuss'],['césped','céspedes','cespedes','céspeds']];
+const TEXTS=['El sábado, Ramón y su amigo Héctor fueron al campo.','Vieron un pájaro en un árbol y una mariposa sobre el césped.','Después comieron melocotón en almíbar.','Mi mamá compró un teléfono y una lámpara.','El ratón come queso en el salón.','La música de esta canción es fantástica.','El médico tiene un lápiz azul.','El miércoles jugamos al fútbol en el parque.','El murciélago vuela de noche.','Mi primo tiene un móvil nuevo y un álbum de fotos.','El autobús llegó tarde a la estación.'];
+const sylHTML=w=>w.syls.map((s,i)=>i===w.ti?`<span class=ton>${s}</span>`:s).join('-');
+const why=w=>{const l=w.plain.at(-1),e='aeiou'.includes(l)?'vocal':(l==='n'||l==='s')?'-'+l:'';
+  const fin=e==='vocal'?'termina en vocal':e?`termina en ${e}`:`termina en -${l}`;
+  const pos=['última','penúltima','antepenúltima'][w.syls.length-1-w.ti];
+  const r=w.tipo==='esdrújula'?'Es esdrújula: las esdrújulas llevan tilde siempre.':w.tipo==='aguda'?`Es aguda y ${fin}: ${e?'lleva':'no lleva'} tilde.`:`Es llana y ${fin}: ${e?'no lleva':'lleva'} tilde.`;
+  return `<span class=syl>${sylHTML(w)}</span> La sílaba tónica es la ${pos}. ${r}`};
+
+/* ---------- Datos: Tema B, demostrativos y posesivos ---------- */
+const DEM={cerca:['este','esta','estos','estas'],media:['ese','esa','esos','esas'],lejos:['aquel','aquella','aquellos','aquellas']};
+const DNAME={cerca:'cercanía',media:'distancia media',lejos:'lejanía'};
+const DS=[['_ flores huelen muy bien.','f','p'],['_ edificio es un hospital.','m','s'],['¿Son tuyos _ zapatos?','m','p'],['_ libro me encanta.','m','s'],['_ montañas tienen nieve.','f','p'],['Pásame _ mochila, por favor.','f','s'],['_ perro ladra mucho.','m','s'],['Mira _ estrellas del cielo.','f','p'],['_ niños juegan al fútbol.','m','p'],['¿De quién es _ bicicleta?','f','s'],['Me gustan _ lápices de colores.','m','p'],['_ casa tiene un jardín.','f','s'],['_ árbol es muy alto.','m','s'],['_ galletas están riquísimas.','f','p'],['_ camisetas son del equipo.','f','p'],['_ regalo es para ti.','m','s']];
+const nounOf=t=>t.split('_ ')[1].split(/[ ,.?]/)[0];
+const POS=['[Mi] hermano y yo llevamos [nuestras] mochilas al colegio.','¿Es [tuyo] este lápiz?','[Sus] zapatos son nuevos, pero los [míos] son viejos.','[Tu] canción es muy bonita.','Esa casa es [mía].','[Nuestro] perro se llama Toby.','¿Dónde están [tus] gafas?','Ese balón es [vuestro].','[Mis] abuelos viven en el pueblo.','La profesora corrige [sus] cuadernos.','Tú tienes [tu] mochila y yo tengo la [mía].'];
+const NOPOS=['Tú cantas muy bien.','Me lo diste a mí.','Él vive cerca del colegio.','Esta mochila es nueva.','Aquellos niños son simpáticos.','Yo juego con ella.','El libro está en la mesa.','Ese balón es de Pedro.'];
+const PAN=[['nuestra','nuestra clase','f','s'],['mis','mis zapatos','m','p'],['suyos','los libros suyos','m','p'],['tu','tu mochila','f','s'],['vuestros','vuestros abuelos','m','p'],['mía','esta casa es mía','f','s'],['sus','sus galletas','f','p'],['nuestro','nuestro perro','m','s'],['tuyas','las llaves tuyas','f','p'],['mi','mi maleta','f','s'],['tus','tus lápices','m','p'],['su','su bicicleta','f','s']];
+
+/* ---------- Datos: Tema C, prefijos ---------- */
+const PRE=['des-','in-','im-','a-'];
+const ANT=[['ordenado','des-'],['posible','im-'],['útil','in-'],['obedecer','des-'],['simétrico','a-'],['capaz','in-'],['conectar','des-'],['justo','in-'],['cómodo','in-'],['correcto','in-'],['paciente','im-'],['perfecto','im-'],['típico','a-'],['visible','in-'],['feliz','in-'],['atar','des-'],['tapar','des-'],['agradable','des-'],['peinado','des-'],['honesto','des-'],['puro','im-'],['normal','a-']];
+const SER=[['in','incorrecto','invierno','incómodo'],['re','releer','reloj','rehacer'],['des','deshacer','desierto','desatar'],['sub','submarino','subir','subterráneo'],['im','imposible','imagen','impaciente'],['re','reescribir','regalo','recontar'],['pre','prehistoria','premio','prever'],['des','descalzo','destino','desconocido'],['in','infeliz','inglés','inútil']];
+const FORM=[['re-','escribir','reescribir','rescribir','reiscribir'],['des-','hacer','deshacer','desacer','dehacer'],['in-','visible','invisible','imvisible','envisible'],['in-','posible','imposible','inposible','iposible'],['des-','cubrir','descubrir','decubrir','descubrír'],['re-','contar','recontar','reecontar','rcontar'],['in-','paciente','impaciente','inpaciente','ipaciente'],['sub-','marino','submarino','sumarino','supmarino'],['pre-','ver','prever','preveer','prover'],['des-','ordenar','desordenar','dezordenar','deordenar']];
+const MEAN=[['desconocido','no conocido','conocido otra vez','muy conocido','conocido antes'],['releer','leer otra vez','no leer','leer debajo','leer antes'],['subterráneo','debajo de la tierra','sin tierra','encima de la tierra','otra vez en la tierra'],['prehistoria','antes de la historia','después de la historia','sin historia','la historia otra vez'],['imposible','que no es posible','que es muy posible','posible otra vez','posible antes'],['rehacer','hacer otra vez','no hacer','hacer antes','hacer debajo'],['submarino','que va debajo del mar','que no tiene mar','que va antes del mar','que vuelve al mar'],['asimétrico','que no es simétrico','muy simétrico','simétrico otra vez','simétrico por debajo'],['prever','ver antes','ver otra vez','no ver','ver debajo']];
+const PMEAN={des:'«no» o «lo contrario»',in:'«no»',im:'«no»',a:'«sin» o «no»',re:'«otra vez»',sub:'«debajo de»',pre:'«antes»'};
+
+/* ---------- Generadores ---------- */
+const G={
+A:[
+ u=>{const w=pick(WORDS);return {key:'t'+w.word,k:'choice',tag:'La tilde',prompt:'¿Qué clase de palabra es?',big:w.word,opts:['aguda','llana','esdrújula'],ans:['aguda','llana','esdrújula'].indexOf(w.tipo),exp:why(w)}},
+ u=>{const w=pick(WORDS);return {key:'v'+w.word,k:'vowel',tag:'La tilde',prompt:'¿Lleva tilde? Toca la vocal que la lleva, o pulsa «No lleva tilde».',plain:w.plain,ans:w.tilde?[...w.word].findIndex(c=>/[áéíóú]/.test(c)):-1,exp:`<b>${w.word}</b> · `+why(w)}},
+ u=>{const p=pick(PLUR);return {key:'p'+p[0],k:'choice',tag:'La tilde',prompt:'¿Cuál es el plural bien escrito?',big:p[0],opts:shuf(p.slice(1)),ansText:p[1],exp:`<b>${p[0]} → ${p[1]}</b>. `+why(parse(sylPl(p[1])))}},
+ u=>{const t=pick(TEXTS),toks=t.split(' ');return {key:'x'+t,k:'tok',tag:'La tilde',prompt:'Toca todas las palabras a las que les falta la tilde.',toks:toks.map(strip),ans:toks.map((w,i)=>/[áéíóú]/.test(w)?i:-1).filter(i=>i>=0),exp:toks.map(w=>/[áéíóú]/.test(w)?`<span class=mk>${w}</span>`:w).join(' ')}}
+],
+B:[
+ u=>{const [t,g,n]=pick(DS),d=pick(['cerca','media','lejos']),i=(g==='f'?1:0)+(n==='p'?2:0),first=t[0]==='_';
+   const opts=DEM[d].map(x=>first?cap(x):x);
+   return {key:'d'+t,k:'choice',tag:'Demostrativos',prompt:'Completa con el demostrativo correcto.',dist:d,sent:t.replace('_','<span class=gap>&nbsp;?&nbsp;</span>'),opts,ans:i,exp:`<b>${nounOf(t)}</b> es ${g==='f'?'femenino':'masculino'} y ${n==='p'?'plural':'singular'}; la pista dice ${DNAME[d]} → <b>${DEM[d][i]}</b>.`}},
+ u=>{const [t,g,n]=pick(DS),d=pick(['cerca','media','lejos']),f=DEM[d][(g==='f'?1:0)+(n==='p'?2:0)];
+   return {key:'a'+t,k:'grp',tag:'Demostrativos',prompt:'Analiza el demostrativo.',big:`<span style="color:var(--c)">${f}</span> ${nounOf(t)}`,groups:[{l:'Género',o:['masculino','femenino'],a:g==='f'?1:0},{l:'Número',o:['singular','plural'],a:n==='p'?1:0},{l:'Expresa',o:['cercanía','distancia media','lejanía'],a:['cerca','media','lejos'].indexOf(d)}],exp:`<b>${f}</b> → demostrativo, ${g==='f'?'femenino':'masculino'}, ${n==='p'?'plural':'singular'}, expresa ${DNAME[d]}.`}},
+ u=>{const s=pick(POS),toks=s.split(' ');return {key:'f'+s,k:'tok',tag:'Posesivos',prompt:'Toca los posesivos de la oración.',toks:toks.map(w=>w.replace(/[\[\]]/g,'')),ans:toks.map((w,i)=>w.includes('[')?i:-1).filter(i=>i>=0),exp:toks.map(w=>w.includes('[')?`<span class=mk>${w.replace(/[\[\]]/g,'')}</span>`:w).join(' ')+(s.includes('este')||s.includes('Esa')||s.includes('Ese')?' · Ojo: este, ese y esa son demostrativos, no posesivos.':'')}},
+ u=>{const s=pick(POS),c=s.replace(/[\[\]]/g,''),ps=[...s.matchAll(/\[(.+?)\]/g)].map(m=>m[1]);
+   return {key:'w'+s,k:'choice',one:1,tag:'Posesivos',prompt:'¿Qué oración tiene un posesivo?',opts:shuf([c,...shuf(NOPOS).slice(0,3)]),ansText:c,exp:`En «${c}» ${ps.length>1?'los posesivos son':'el posesivo es'} <b>${ps.join('</b> y <b>')}</b>. Ojo: <i>tú</i>, <i>mí</i> y <i>él</i> con tilde son pronombres, no posesivos.`}},
+ u=>{const [p,fr,g,n]=pick(PAN);return {key:'n'+p,k:'grp',tag:'Posesivos',prompt:`Analiza el posesivo «${p}».`,big:fr.replace(new RegExp('\\b'+p+'\\b'),`<span style="color:var(--c)">${p}</span>`),groups:[{l:'Género',o:['masculino','femenino'],a:g==='f'?1:0},{l:'Número',o:['singular','plural'],a:n==='p'?1:0}],exp:`<b>${p}</b> (en «${fr}») → posesivo, ${g==='f'?'femenino':'masculino'}, ${n==='p'?'plural':'singular'}.`}}
+],
+C:[
+ u=>{const [w,p]=pick(ANT),r=p.slice(0,-1)+w;return {key:'c'+w,k:'choice',tag:'Prefijos',prompt:'¿Con qué prefijo se forma el antónimo?',big:w,opts:PRE,ans:PRE.indexOf(p),exp:`<b>${r}</b> es lo contrario de «${w}».${p==='im-'?' Delante de <b>p</b> y <b>b</b> se escribe <b>im-</b>.':''}`}},
+ u=>{const [p,...ws]=pick(SER);return {key:'s'+ws[0],k:'tok',tag:'Prefijos',prompt:'Dos palabras tienen prefijo. Tócalas.',toks:ws,ans:[0,2],exp:`<b>${ws[0]}</b> y <b>${ws[2]}</b> tienen el prefijo <b>${p}-</b>, que significa ${PMEAN[p]}. En «${ws[1]}» no hay prefijo: si quitas «${p}», no queda una palabra con sentido.`}},
+ u=>{const [p,w,ok,...bad]=pick(FORM);return {key:'m'+ok,k:'choice',tag:'Prefijos',prompt:'¿Qué palabra se forma? Elige la bien escrita.',big:`${p} + ${w}`,opts:shuf([ok,...bad]),ansText:ok,exp:`${p} + ${w} → <b>${ok}</b>.${ok.startsWith('im')?' Delante de <b>p</b> y <b>b</b>, in- se convierte en im-.':''}`}},
+ u=>{const [w,ok,...bad]=pick(MEAN);const p=['des','sub','pre','re','im','in','a'].find(x=>w.startsWith(x));return {key:'q'+w,k:'choice',one:1,tag:'Prefijos',prompt:`¿Qué significa «${w}»?`,big:w,opts:shuf([ok,...bad]),ansText:ok,exp:`<b>${w}</b>: ${ok}. El prefijo <b>${p}-</b> significa ${PMEAN[p]}.`}}
+]};
+function sylPl(w){/* plural para explicar la tilde */const M={canciones:'can-*cio-nes',ratones:'ra-*to-nes','jóvenes':'*jó-ve-nes','exámenes':'e-*xá-me-nes','árboles':'*ár-bo-les','lápices':'*lá-pi-ces',aviones:'a-*vio-nes',camiones:'ca-*mio-nes',paredes:'pa-*re-des',relojes:'re-*lo-jes','orígenes':'o-*rí-ge-nes',autobuses:'au-to-*bu-ses','céspedes':'*cés-pe-des'};return M[w]}
+
+/* ---------- Estado ---------- */
+const TOP={A:{n:'La tilde',d:'Agudas, llanas y esdrújulas, plurales y textos',ic:'á'},B:{n:'Demostrativos y posesivos',d:'este, ese, aquel · mi, tu, su, nuestro…',ic:'B'},C:{n:'Prefijos',d:'des-, in-, im-, a-, re-, sub-, pre-',ic:'C'},M:{n:'Todo mezclado',d:'Diez preguntas de los tres temas',ic:'?'}};
+let best={};try{best=JSON.parse(localStorage.getItem('repaso-lengua-4')||'{}')}catch(e){}
+let S={screen:'home'};
+const saveBest=()=>{try{localStorage.setItem('repaso-lengua-4',JSON.stringify(best))}catch(e){}};
+
+function newRound(t){
+  const gens=t==='M'?[...G.A,...G.B,...G.C]:G[t],used=new Set(),qs=[];let pool=[];
+  while(qs.length<10){if(!pool.length)pool=shuf(gens);const g=pool.pop();let q,n=0;do{q=g()}while(used.has(q.key)&&++n<15);used.add(q.key);
+    if(q.ansText!==undefined)q.ans=q.opts.indexOf(q.ansText);qs.push(q)}
+  S={screen:'quiz',topic:t,qs,i:0,res:[]};render();
+}
+
+/* ---------- Pantallas ---------- */
+function home(){
+  return `<h1>Repaso de Lengua</h1><p class="sub">4.º · Temas 2, 3 y 4 · elige un tema</p>
+  <div class="tabs">${Object.entries(TOP).map(([k,v])=>`<button class="tab t-${k}" data-go="${k}"><span class="ic">${v.ic}</span><span><h2>${v.n}</h2><p>${v.d}</p></span><span class="best">${best[k]!=null?'Mejor: '+best[k]+'/10':'¡Empieza!'}</span></button>`).join('')}</div>
+  <section class="chu"><h2>Chuleta</h2>
+  <div class="box t-A"><h3>La tilde</h3><ul><li><b>Agudas</b> (tónica la última): llevan tilde si terminan en <b>vocal, -n o -s</b>. <i>canción, sofá, autobús · reloj, pared</i></li><li><b>Llanas</b> (tónica la penúltima): llevan tilde si <b>no</b> terminan en vocal, -n o -s. <i>árbol, lápiz, fácil · examen, joven</i></li><li><b>Esdrújulas</b> (tónica la antepenúltima): llevan tilde <b>siempre</b>. <i>pájaro, teléfono</i></li><li>En el plural la tilde puede cambiar: <i>canción → canciones</i>, <i>joven → jóvenes</i>.</li></ul></div>
+  <div class="box t-B"><h3>Demostrativos</h3><div class="scroll"><table><thead><tr><th></th><th>masc. sing.</th><th>fem. sing.</th><th>masc. pl.</th><th>fem. pl.</th></tr></thead><tbody>${Object.keys(DEM).map(d=>`<tr><th>${DNAME[d]}</th>${DEM[d].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p style="margin:10px 0 4px"><b>Posesivos</b> dicen de quién es algo: <i>mi, tu, su, nuestro, vuestro · mío, tuyo, suyo…</i> Concuerdan con el sustantivo: <i>nuestr<b>as</b> mochil<b>as</b></i>. Ojo: <i>tú, mí, él</i> con tilde no son posesivos.</p></div>
+  <div class="box t-C"><h3>Prefijos</h3><ul><li><b>des-, in-, im-, a-</b> = no, lo contrario: <i>desordenado, inútil, imposible, asimétrico</i>. Delante de p y b: <b>im-</b>.</li><li><b>re-</b> = otra vez (<i>releer</i>) · <b>sub-</b> = debajo de (<i>submarino</i>) · <b>pre-</b> = antes (<i>prehistoria</i>)</li></ul></div>
+  </section>`;
+}
+function quiz(){
+  const q=S.qs[S.i],d=S.res.length>S.i;
+  const bar=S.qs.map((_,j)=>`<i class="${j<S.res.length?(S.res[j]?'ok':'no'):j===S.i?'cur':''}"></i>`).join('');
+  let body='';
+  if(q.dist)body+=`<div class="dist"><span class="me">yo</span><s></s>${['cerca','media','lejos'].map(x=>`<i class="${x===q.dist?'on':''}">${x==='cerca'?'aquí · cerca':x==='media'?'ahí · media':'allí · lejos'}</i>`).join('<s></s>')}</div>`;
+  if(q.sent)body+=`<p class="sent">${q.sent}</p>`;
+  if(q.big)body+=`<p class="big">${q.big}</p>`;
+  if(q.k==='choice')body+=`<div class="opts ${q.one?'one':''}">${q.opts.map((o,j)=>`<button class="opt ${d?(j===q.ans?'ok':j===q.pick?'no':''):''}" data-c="${j}" ${d?'disabled':''}>${o}</button>`).join('')}</div>`;
+  if(q.k==='vowel'){body+=`<div class="letters">${[...q.plain].map((c,j)=>'aeiou'.includes(c)?`<button class="lt ${d?(j===q.ans?'ok':j===q.pick?'no':''):''}" data-v="${j}" ${d?'disabled':''}>${d&&j===q.ans?q.exp.match(/<b>(.+?)<\/b>/)[1][j]:c}</button>`:`<span class="lt c">${c}</span>`).join('')}</div>
+    <div class="opts one"><button class="opt ${d?(q.ans===-1?'ok':q.pick===-1?'no':''):''}" data-v="-1" ${d?'disabled':''} style="text-align:center">No lleva tilde</button></div>`}
+  if(q.k==='tok'){const sel=q.sel||[];body+=`<div class="toks">${q.toks.map((t,j)=>{let c='';if(d)c=q.ans.includes(j)?(sel.includes(j)?'ok':'miss'):(sel.includes(j)?'no':'');else if(sel.includes(j))c='sel';return `<button class="opt ${c}" data-t="${j}" ${d?'disabled':''}>${t}</button>`}).join('')}</div>${d?'':`<button class="go" data-check ${sel.length?'':'disabled'}>Comprobar</button>`}`}
+  if(q.k==='grp'){const sel=q.sel||[];body+=q.groups.map((g,gi)=>`<div class="grp"><b>${g.l}</b><div class="opts">${g.o.map((o,j)=>{let c='';if(d)c=j===g.a?'ok':sel[gi]===j?'no':'';else if(sel[gi]===j)c='sel';return `<button class="opt ${c}" data-g="${gi}" data-j="${j}" ${d?'disabled':''}>${o}</button>`}).join('')}</div></div>`).join('')+(d?'':`<button class="go" data-check ${q.groups.every((_,gi)=>sel[gi]!=null)?'':'disabled'}>Comprobar</button>`)}
+  if(d){const ok=S.res[S.i];body+=`<div class="fb ${ok?'ok':'no'}"><h3>${ok?q.praise:'¡Casi! Mira:'}</h3><p>${q.exp}</p></div><button class="go" data-next>${S.i<9?'Siguiente':'Ver resultado'}</button>`}
+  const t=q.tag==='La tilde'?'A':q.tag==='Prefijos'?'C':'B';
+  return `<div class="top t-${S.topic}"><button class="back" data-home>← Inicio</button><div class="bar">${bar}</div><span class="cnt">${S.i+1}/10</span></div>
+  <section class="q t-${t}"><span class="tag">${q.tag}</span><p class="prompt">${q.prompt}</p>${body}</section>`;
+}
+function end(){
+  const n=S.res.filter(Boolean).length,st=n>=9?3:n>=7?2:n>=5?1:0;
+  const star=f=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" fill="${f?'var(--mus)':'none'}" stroke="var(--mus)" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const msg=['¡Sigue practicando, tú puedes!','¡Bien! Repasa los fallos y vuelve a intentarlo.','¡Muy bien! Ya casi lo tienes.','¡Fantástico! Lo dominas.'][st];
+  const wr=S.qs.map((q,j)=>S.res[j]?'':`<div class="box"><b>${q.prompt}</b>${q.big?` · ${q.big}`:''}<br>${q.exp}</div>`).join('');
+  return `<section class="q end t-${S.topic}"><span class="tag">${TOP[S.topic].n}</span><h2>Resultado</h2><p class="score">${n}/10</p><div class="stars">${[0,1,2].map(i=>star(i<st)).join('')}</div><p><b>${msg}</b></p>
+  <div class="row2"><button class="go" data-go="${S.topic}">Otra ronda</button><button class="go ghost" data-home>Elegir tema</button></div>
+  ${wr?`<div class="rev"><h3>Repasa estos fallos</h3>${wr}</div>`:''}</section>`;
+}
+function render(){const a=$('#app');a.innerHTML=S.screen==='home'?home():S.screen==='quiz'?quiz():end();}
+
+function answer(ok){const q=S.qs[S.i];q.praise=pick(['¡Muy bien!','¡Genial!','¡Perfecto!','¡Eso es!']);S.res[S.i]=ok;render();const f=document.querySelector('.fb');f&&f.scrollIntoView({block:'nearest',behavior:'smooth'});}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;const q=S.screen==='quiz'?S.qs[S.i]:null;
+  if(b.dataset.go){newRound(b.dataset.go);scrollTo(0,0);return}
+  if('home' in b.dataset){S={screen:'home'};render();scrollTo(0,0);return}
+  if('next' in b.dataset){if(S.i<9){S.i++;render();scrollTo(0,0)}else{const n=S.res.filter(Boolean).length;best[S.topic]=Math.max(best[S.topic]||0,n);saveBest();S.screen='end';render();scrollTo(0,0)}return}
+  if(!q)return;
+  if(b.dataset.c!=null){q.pick=+b.dataset.c;answer(q.pick===q.ans);return}
+  if(b.dataset.v!=null){q.pick=+b.dataset.v;answer(q.pick===q.ans);return}
+  if(b.dataset.t!=null){const j=+b.dataset.t,s=q.sel||(q.sel=[]);s.includes(j)?s.splice(s.indexOf(j),1):s.push(j);render();return}
+  if(b.dataset.g!=null){(q.sel||(q.sel=[]))[+b.dataset.g]=+b.dataset.j;render();return}
+  if('check' in b.dataset){const s=q.sel||[];answer(q.k==='tok'?(s.length===q.ans.length&&q.ans.every(x=>s.includes(x))):q.groups.every((g,i)=>s[i]===g.a));return}
+});
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.screen)S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
