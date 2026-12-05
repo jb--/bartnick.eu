@@ -99,13 +99,26 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.controller?.postMessage({ type: 'spanisch-check-cache' });
   }
 
+  function registerWhenOnline() {
+    if (!navigator.onLine) {
+      checkOfflineCache();
+      return;
+    }
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(checkOfflineCache)
+      .catch(() => {
+        if (navigator.serviceWorker.controller) {
+          checkOfflineCache();
+        } else {
+          clearTimeout(readyTimeout);
+          showOfflineStatus('Offline noch nicht bereit');
+        }
+      });
+  }
+
   navigator.serviceWorker.addEventListener('controllerchange', checkOfflineCache);
-  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-    .then(checkOfflineCache)
-    .catch(() => {
-      clearTimeout(readyTimeout);
-      showOfflineStatus('Offline noch nicht bereit');
-    });
+  window.addEventListener('online', registerWhenOnline);
+  registerWhenOnline();
 
   window.addEventListener('pageshow', checkOfflineCache);
   intro.addEventListener('close', checkOfflineCache);

@@ -1,5 +1,5 @@
 const cachePrefix = 'bartnick-spanisch-';
-const cacheName = cachePrefix + 'v3';
+const cacheName = cachePrefix + 'v4';
 const scope = self.registration.scope;
 const assets = [
   './',
@@ -15,17 +15,29 @@ const assets = [
   'example-data.js',
   'example.js',
   'coast.jpg',
-  'apple-touch-icon.png',
-  'icon-192.png',
-  'icon-512.png'
+  'apple-touch-icon-v2.png',
+  'icon-192-v2.png',
+  'icon-512-v2.png'
 ];
 const assetURLs = assets.map(path => new URL(path, scope).href);
 const cachedURLs = new Set(assetURLs);
 
-async function prepareOffline() {
+let preparingOffline;
+
+async function cacheMissingAssets() {
   const cache = await caches.open(cacheName);
-  if ((await Promise.all(assetURLs.map(url => cache.match(url)))).every(Boolean)) return;
-  await cache.addAll(assetURLs.map(url => new Request(url, { cache: 'reload' })));
+  const responses = await Promise.all(assetURLs.map(url => cache.match(url)));
+  const missingURLs = assetURLs.filter((url, index) => !responses[index]);
+  if (!missingURLs.length) return;
+  if (!self.navigator.onLine) throw new Error('Offline-Speicher ist noch unvollständig.');
+  await cache.addAll(missingURLs.map(url => new Request(url, { cache: 'reload' })));
+}
+
+function prepareOffline() {
+  if (!preparingOffline) {
+    preparingOffline = cacheMissingAssets().finally(() => { preparingOffline = null; });
+  }
+  return preparingOffline;
 }
 
 self.addEventListener('install', event => {
@@ -59,6 +71,11 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    return await cache.match(key) || fetch(event.request);
+    const cached = await cache.match(key);
+    if (cached) return cached;
+    if (!self.navigator.onLine) return Response.error();
+    const response = await fetch(event.request);
+    if (response.ok) await cache.put(key, response.clone());
+    return response;
   })());
 });

@@ -12,7 +12,7 @@ const nextButton = document.getElementById('next-card');
 const submit = form.querySelector('button[type="submit"]');
 let card;
 let remainingVerbs = [];
-let hinted;
+let hintLetters;
 
 answer.addEventListener('focus', () => {
   if (!answer.readOnly) document.body.classList.add('is-answering');
@@ -49,7 +49,7 @@ function chooseCard() {
   form.removeAttribute('data-result');
   feedback.textContent = '';
   hint.textContent = '';
-  hinted = false;
+  hintLetters = 0;
   answer.value = '';
   answer.readOnly = false;
   answer.removeAttribute('aria-invalid');
@@ -58,6 +58,7 @@ function chooseCard() {
   nextButton.hidden = true;
   hintButton.hidden = !settings.hints;
   hintButton.textContent = 'Tipp';
+  hintButton.disabled = false;
 }
 
 function finishCard(result, message) {
@@ -101,17 +102,27 @@ document.getElementById('keyboard').addEventListener('click', event => {
 });
 
 hintButton.onclick = () => {
-  if (hinted) {
-    finishCard('revealed', 'Lösung: ' + card.answers.join(' / '));
+  const firstAnswer = card.answers[0];
+  const letterCount = firstAnswer.replace(/ /g, '').length;
+  if (hintLetters === letterCount) {
+    hint.textContent = '';
+    hintLetters = 0;
+    hintButton.textContent = 'Tipp';
+    answer.focus();
     return;
   }
-
-  const pattern = card.answers[0].split(' ').map(word =>
-    word === 'no' ? word : word[0] + '·'.repeat(word.length - 1)
-  );
-  hint.textContent = 'Anfangsbuchstaben: ' + pattern.join(' ');
-  hintButton.textContent = 'Lösung zeigen';
-  hinted = true;
+  hintLetters++;
+  let remaining = hintLetters;
+  const pattern = firstAnswer.split(' ').map(word => {
+    const visible = word.slice(0, remaining);
+    remaining = Math.max(0, remaining - word.length);
+    return visible + '·'.repeat(word.length - visible.length);
+  }).join(' ');
+  const fullyShown = pattern === firstAnswer;
+  hint.textContent = fullyShown
+    ? 'Lösung: ' + firstAnswer + '. Mit „OK“ ausblenden und selbst eingeben.'
+    : 'Tipp: ' + pattern;
+  hintButton.textContent = fullyShown ? 'OK' : 'Mehr zeigen';
 };
 
 skipButton.onclick = () => {
