@@ -20,18 +20,19 @@
 <body class="quiz-page">
   <header class="app-header">
     <h1 class="wordmark"><span aria-hidden="true">ñ</span>Spanisch</h1>
-    <p class="offline" id="offline-status" role="status" hidden></p>
-  </header>
-  <main id="quiz">
-    <div class="quiz-intro">
-      <p>Übe spanische Verben. Ergänze die richtige Form im Beispielsatz und wähle unter „Einstellungen“, welche Verben und Zeitformen du üben möchtest.</p>
-      <details class="install-help">
-        <summary>Als App speichern und offline üben</summary>
-        <p>Auf dem iPad oder iPhone in Safari „Teilen“ und „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt, und auf „Hinzufügen“ tippen.</p>
-        <p>Auf Android in Chrome im Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</p>
-        <p>Die App einmal online vom Home-Bildschirm öffnen und auf <strong>Offline bereit</strong> warten. Dann funktionieren Quiz und Einstellungen auch im Flugmodus.</p>
+    <div class="header-actions">
+      <p class="offline" id="offline-status" role="status" hidden></p>
+      <details class="app-menu" id="app-menu">
+        <summary aria-label="Menü"><span class="hamburger" aria-hidden="true"></span></summary>
+        <nav aria-label="App-Navigation">
+          <a href="./" aria-current="page">Quiz</a>
+          <a href="einstellungen.html">Einstellungen</a>
+          <button type="button" id="show-intro">Anleitung &amp; Installation</button>
+        </nav>
       </details>
     </div>
+  </header>
+  <main id="quiz">
     <div class="card">
       <header class="card-prompt">
         <p class="tense" id="tense" lang="es"></p>
@@ -72,10 +73,18 @@
       </div>
     </div>
   </main>
-  <nav class="tabs" aria-label="App-Navigation">
-    <a href="./" aria-current="page"><span class="tab-icon tab-quiz" aria-hidden="true"></span>Quiz</a>
-    <a href="einstellungen.html"><span class="tab-icon tab-settings" aria-hidden="true"></span>Einstellungen</a>
-  </nav>
+  <dialog class="intro-dialog" id="intro-dialog" aria-labelledby="intro-title">
+    <h2 id="intro-title">Spanisch üben</h2>
+    <p>Ergänze die richtige Verbform im Beispielsatz und tippe auf „Prüfen“. Unter „Tipp“ bekommst du Hilfe, mit „Nächste Karte“ geht es weiter.</p>
+    <p>Im Menü oben rechts findest du die Einstellungen für Verben, Zeitformen und Pronomen. Auch diese Anleitung kannst du dort jederzeit öffnen.</p>
+    <details class="install-help">
+      <summary>Als App speichern und offline üben</summary>
+      <p>Auf dem iPad oder iPhone in Safari „Teilen“ und „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt, und auf „Hinzufügen“ tippen.</p>
+      <p>Auf Android in Chrome im Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</p>
+      <p>Die App einmal online vom Home-Bildschirm öffnen. Sobald kurz <strong>Offline bereit</strong> erscheint, funktionieren Quiz und Einstellungen auch im Flugmodus.</p>
+    </details>
+    <button class="primary" type="button" id="dismiss-intro" autofocus>Los geht’s</button>
+  </dialog>
   <noscript>Bitte aktiviere JavaScript, um Spanisch zu nutzen.</noscript>
 </body>
 </html>

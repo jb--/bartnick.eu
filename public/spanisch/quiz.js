@@ -14,6 +14,17 @@ let card;
 let remainingVerbs = [];
 let hinted;
 
+answer.addEventListener('focus', () => {
+  if (!answer.readOnly) document.body.classList.add('is-answering');
+});
+form.addEventListener('focusout', event => {
+  if (!form.contains(event.relatedTarget)) document.body.classList.remove('is-answering');
+});
+// Keep touch controls in place until their click has been handled.
+form.addEventListener('pointerdown', event => {
+  if (event.target.closest('button') && document.activeElement === answer) event.preventDefault();
+});
+
 function chooseCard() {
   if (!remainingVerbs.length) remainingVerbs = [...cardsByVerb];
   const candidates = remainingVerbs.length > 1
@@ -60,6 +71,7 @@ function finishCard(result, message) {
   skipButton.hidden = true;
   nextButton.hidden = false;
   nextButton.focus({ preventScroll: true });
+  document.body.classList.remove('is-answering');
 }
 
 form.addEventListener('submit', event => {
@@ -81,9 +93,6 @@ form.addEventListener('submit', event => {
   answer.select();
 });
 
-document.getElementById('keyboard').addEventListener('pointerdown', event => {
-  if (event.target.closest('button') && document.activeElement === answer) event.preventDefault();
-});
 document.getElementById('keyboard').addEventListener('click', event => {
   const key = event.target.closest('button');
   if (!key || answer.readOnly) return;
