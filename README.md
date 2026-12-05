@@ -8,6 +8,7 @@ Statische Website, gehostet über GitHub Pages.
   - `index.html` — Startseite
   - `ben/`, `lio/` — Lernapps der Kinder
   - `spanisch/` — Spanisch-Verbtrainer (offline-fähige Web-App)
+  - `lengua/` — Quiz „Repaso de Lengua“ (4.º, Temas 2–4: Tildes, Demostrativos/Posesivos, Prefijos); eine Datei, ohne Abhängigkeiten
   - `redact/`, `highlight/` — client-side Screenshot-Tools
   - `CNAME` — Custom Domain für GitHub Pages
 
