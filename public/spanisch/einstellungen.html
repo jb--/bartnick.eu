@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+  <title>Einstellungen · Spanisch</title>
+  <script defer src="verb-data.js"></script>
+  <script defer src="conjugation.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="reference.js"></script>
+  <script defer src="settings.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="wordmark" href="./"><span aria-hidden="true">ñ</span>Spanisch</a>
+    <p class="offline" id="offline-status" role="status" hidden></p>
+  </header>
+  <main class="preferences">
+    <h1 class="page-title">Einstellungen</h1>
+
+    <form id="settings" class="preferences-body">
+      <nav class="preferences-nav" aria-label="Einstellungsbereiche">
+        <button type="button" aria-controls="verb-panel" aria-current="true">Verben</button>
+        <button type="button" aria-controls="tense-panel">Zeitformen</button>
+        <button type="button" aria-controls="person-panel">Pronomen</button>
+        <button type="button" aria-controls="input-panel">Antworten</button>
+      </nav>
+
+      <div class="preferences-content">
+        <section class="panel" id="verb-panel" aria-labelledby="verbs-heading">
+          <div id="verb-catalog">
+            <h2 id="verbs-heading">Verben</h2>
+            <label class="choice switch"><input type="checkbox" id="all-verbs"> Alle Verben verwenden</label>
+            <div class="verb-selector">
+              <fieldset class="rank-selection" id="rank-selection">
+                <legend>Nach Häufigkeit auswählen</legend>
+                <div class="rank-fields">
+                  <label>Von Rang <input type="text" inputmode="numeric" maxlength="3" id="rank-start" aria-describedby="rank-feedback"></label>
+                  <label>Bis Rang <input type="text" inputmode="numeric" maxlength="3" id="rank-end" aria-describedby="rank-feedback"></label>
+                  <button type="button" class="secondary" id="apply-ranks">Auswahl ersetzen</button>
+                </div>
+                <p id="rank-feedback" class="setting-note" role="status"></p>
+              </fieldset>
+              <fieldset class="verb-picker">
+                <legend>Verbliste</legend>
+                <div class="verb-picker-controls">
+                  <input id="verb-search" type="search" autocomplete="off" aria-label="Verb suchen" placeholder="Verb suchen, z. B. tener">
+                  <label class="choice"><input type="checkbox" id="selected-only"> Nur ausgewählte</label>
+                </div>
+                <ul id="verb-results" class="verb-results" aria-label="Verbliste"></ul>
+                <p id="verb-list-empty" class="setting-note" role="status" hidden></p>
+              </fieldset>
+            </div>
+            <fieldset id="endings"><legend>Endungen</legend></fieldset>
+            <fieldset id="categories"><legend>Konjugationstypen</legend></fieldset>
+          </div>
+          <section id="verb-detail" aria-labelledby="verb-name" hidden>
+            <button type="button" class="secondary" id="back-to-list">← Verbliste</button>
+            <h2 id="verb-name" lang="es" tabindex="-1"></h2>
+            <p id="nonfinite"></p>
+            <div class="tables" id="conjugation-tables"></div>
+          </section>
+        </section>
+
+        <section class="panel" id="tense-panel" aria-labelledby="tenses-heading" hidden>
+          <h2 id="tenses-heading">Zeitformen</h2>
+          <div id="tense-groups"></div>
+        </section>
+
+        <section class="panel" id="person-panel" aria-labelledby="person-heading" hidden>
+          <h2 id="person-heading">Pronomen</h2>
+          <fieldset id="persons" aria-labelledby="person-heading"></fieldset>
+          <label class="choice switch"><input type="checkbox" id="formal"> Usted und ustedes mitüben</label>
+        </section>
+
+        <section class="panel" id="input-panel" aria-labelledby="feedback-heading" hidden>
+          <h2 id="feedback-heading">Antworten</h2>
+          <label class="choice switch"><input type="checkbox" id="strict-accents"> Akzente müssen stimmen</label>
+          <label class="choice switch"><input type="checkbox" id="hints-enabled"> Tipps während der Übung anbieten</label>
+        </section>
+      </div>
+    </form>
+
+    <footer class="preferences-footer">
+      <div>
+        <p id="availability" role="status"></p>
+        <p id="feedback" role="status"></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary" id="cancel">Abbrechen</button>
+        <button type="submit" class="primary" form="settings">Speichern</button>
+      </div>
+    </footer>
+    <details class="credits">
+      <summary>Quellen und Lizenz</summary>
+      <p>Die Konjugationsdaten basieren auf dem <a href="https://datos.wordkers.com/conjugador/">Conjugador del español</a> von Karb and Sil (Wordkers), auf Grundlage des Conjugadors von Molino de Ideas, unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Die Daten wurden ausgewählt, gruppiert und um zusammengesetzte Formen ergänzt.</p>
+      <p>Die Rangfolge stammt aus der <a href="https://conjugato.com/de/spanische-verben/">Häufigkeitsliste von ConjuGato</a>. Quellen für den Abgleich waren <a href="https://github.com/unimorph/spa">UniMorph</a>, <a href="https://github.com/ghidinelli/fred-jehle-spanish-verbs">Fred Jehle</a> und das <a href="https://dle.rae.es/">Diccionario de la lengua española</a>.</p>
+    </details>
+  </main>
+  <nav class="tabs" aria-label="App-Navigation">
+    <a href="./"><span class="tab-icon tab-quiz" aria-hidden="true"></span>Quiz</a>
+    <a href="einstellungen.html" aria-current="page"><span class="tab-icon tab-settings" aria-hidden="true"></span>Einstellungen</a>
+  </nav>
+</body>
+</html>

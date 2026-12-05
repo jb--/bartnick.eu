@@ -1,0 +1,125 @@
+const settings = readSavedSettings();
+const cardsByVerb = matchingCards(settings);
+const form = document.getElementById('answer-form');
+const answer = document.getElementById('answer');
+const question = document.getElementById('question');
+const tense = document.getElementById('tense');
+const feedback = document.getElementById('feedback');
+const hint = document.getElementById('hint');
+const hintButton = document.getElementById('hint-button');
+const skipButton = document.getElementById('skip-card');
+const nextButton = document.getElementById('next-card');
+const submit = form.querySelector('button[type="submit"]');
+let card;
+let remainingVerbs = [];
+let hinted;
+
+function chooseCard() {
+  if (!remainingVerbs.length) remainingVerbs = [...cardsByVerb];
+  const candidates = remainingVerbs.length > 1
+    ? remainingVerbs.filter(cards => cards[0].verb !== card?.verb)
+    : remainingVerbs;
+  const cards = candidates[Math.floor(Math.random() * candidates.length)];
+  remainingVerbs.splice(remainingVerbs.indexOf(cards), 1);
+  const choices = cards.length > 1 ? cards.filter(choice => choice !== card) : cards;
+  card = choices[Math.floor(Math.random() * choices.length)];
+
+  const verb = document.createElement('span');
+  verb.textContent = card.verb;
+  verb.classList.toggle('long-verb', card.verb.length >= 9);
+  const person = document.createElement('small');
+  person.textContent = card.person;
+  question.replaceChildren(verb, person);
+  tense.textContent = card.tense;
+  const example = cardExample(card);
+  document.getElementById('example-spanish').textContent = example.spanish;
+  document.getElementById('example-german').textContent = example.german;
+
+  form.removeAttribute('data-result');
+  feedback.textContent = '';
+  hint.textContent = '';
+  hinted = false;
+  answer.value = '';
+  answer.readOnly = false;
+  answer.removeAttribute('aria-invalid');
+  submit.hidden = false;
+  skipButton.hidden = false;
+  nextButton.hidden = true;
+  hintButton.hidden = !settings.hints;
+  hintButton.textContent = 'Tipp';
+}
+
+function finishCard(result, message) {
+  form.dataset.result = result;
+  feedback.textContent = message;
+  hint.textContent = '';
+  answer.removeAttribute('aria-invalid');
+  answer.readOnly = true;
+  hintButton.hidden = true;
+  submit.hidden = true;
+  skipButton.hidden = true;
+  nextButton.hidden = false;
+  nextButton.focus({ preventScroll: true });
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (answer.readOnly) return;
+  const guess = normaliseAnswer(answer.value, settings.strictAccents);
+  const correct = card.answers.some(form => guess === normaliseAnswer(form, settings.strictAccents));
+  if (correct) {
+    finishCard('correct', '¡Bien! Richtig.');
+    return;
+  }
+
+  const loose = normaliseAnswer(answer.value, false);
+  const onlyAccents = settings.strictAccents && card.answers.some(form => loose === normaliseAnswer(form, false));
+  form.dataset.result = 'retry';
+  answer.setAttribute('aria-invalid', 'true');
+  feedback.textContent = onlyAccents ? 'Die Form stimmt. Prüfe noch die Akzente.' : 'Versuch es noch einmal.';
+  answer.focus();
+  answer.select();
+});
+
+document.getElementById('keyboard').addEventListener('pointerdown', event => {
+  if (event.target.closest('button') && document.activeElement === answer) event.preventDefault();
+});
+document.getElementById('keyboard').addEventListener('click', event => {
+  const key = event.target.closest('button');
+  if (!key || answer.readOnly) return;
+  answer.setRangeText(key.textContent, answer.selectionStart, answer.selectionEnd, 'end');
+  answer.focus();
+});
+
+hintButton.onclick = () => {
+  if (hinted) {
+    finishCard('revealed', 'Lösung: ' + card.answers.join(' / '));
+    return;
+  }
+
+  const pattern = card.answers[0].split(' ').map(word =>
+    word === 'no' ? word : word[0] + '·'.repeat(word.length - 1)
+  );
+  hint.textContent = 'Anfangsbuchstaben: ' + pattern.join(' ');
+  hintButton.textContent = 'Lösung zeigen';
+  hinted = true;
+};
+
+skipButton.onclick = () => {
+  chooseCard();
+  answer.focus();
+};
+
+nextButton.onclick = () => {
+  chooseCard();
+  answer.focus();
+};
+
+if (cardsByVerb.length) {
+  chooseCard();
+  form.hidden = false;
+} else {
+  question.textContent = 'Keine passenden Karten';
+  document.getElementById('empty').hidden = false;
+  document.getElementById('configure').hidden = false;
+}

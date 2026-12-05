@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="color-scheme" content="light">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+  <title>Spanisch</title>
+  <script defer src="verb-data.js"></script>
+  <script defer src="conjugation.js"></script>
+  <script defer src="example-data.js"></script>
+  <script defer src="example.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="quiz.js"></script>
+</head>
+<body class="quiz-page">
+  <header class="app-header">
+    <h1 class="wordmark"><span aria-hidden="true">ñ</span>Spanisch</h1>
+    <p class="offline" id="offline-status" role="status" hidden></p>
+  </header>
+  <main id="quiz">
+    <div class="quiz-intro">
+      <p>Übe spanische Verben. Ergänze die richtige Form im Beispielsatz und wähle unter „Einstellungen“, welche Verben und Zeitformen du üben möchtest.</p>
+    <details class="install-help">
+      <summary>Als App speichern und offline üben</summary>
+      <p>Auf dem iPad oder iPhone in Safari „Teilen“ und „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt, und auf „Hinzufügen“ tippen.</p>
+      <p>Auf Android in Chrome im Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</p>
+      <p>Die App einmal online vom Home-Bildschirm öffnen und auf <strong>Offline bereit</strong> warten. Dann funktionieren Quiz und Einstellungen auch im Flugmodus.</p>
+    </details>
+    </div>
+    <div class="card">
+      <header class="card-prompt">
+        <p class="tense" id="tense" lang="es"></p>
+        <h2 id="question" lang="es"></h2>
+      </header>
+
+      <div class="card-content">
+        <form id="answer-form" hidden>
+          <div class="card-example">
+            <p id="example-spanish" lang="es"></p>
+            <p id="example-german"></p>
+          </div>
+          <label for="answer" id="answer-label">Konjugierte Form</label>
+          <input id="answer" lang="es" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false"
+            aria-describedby="example-spanish example-german hint feedback" required>
+          <div class="keyboard" id="keyboard" role="group" aria-label="Spanische Sonderzeichen">
+            <button type="button" lang="es">á</button>
+            <button type="button" lang="es">é</button>
+            <button type="button" lang="es">í</button>
+            <button type="button" lang="es">ó</button>
+            <button type="button" lang="es">ú</button>
+            <button type="button" lang="es">ü</button>
+            <button type="button" lang="es">ñ</button>
+          </div>
+          <div class="message-area">
+            <p id="hint" role="status"></p>
+            <p id="feedback" role="status"></p>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" id="hint-button">Tipp</button>
+            <button type="button" class="skip" id="skip-card">Überspringen</button>
+            <button type="submit" class="primary">Prüfen</button>
+            <button type="button" class="primary" id="next-card" hidden>Nächste Karte</button>
+          </div>
+        </form>
+        <p id="empty" role="status" hidden>Mit dieser Auswahl sind keine Karten verfügbar. Passe die Übungseinstellungen an.</p>
+        <a id="configure" href="einstellungen.html" hidden>Zu den Einstellungen</a>
+      </div>
+    </div>
+  </main>
+  <nav class="tabs" aria-label="App-Navigation">
+    <a href="./" aria-current="page"><span class="tab-icon tab-quiz" aria-hidden="true"></span>Quiz</a>
+    <a href="einstellungen.html"><span class="tab-icon tab-settings" aria-hidden="true"></span>Einstellungen</a>
+  </nav>
+  <noscript>Bitte aktiviere JavaScript, um Spanisch zu nutzen.</noscript>
+</body>
+</html>
