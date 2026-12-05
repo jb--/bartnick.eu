@@ -1,5 +1,5 @@
 // coaster.js — Shared Three.js roller coaster game scene
-// Used by both index.html and coaster-test.html
+// Used by index.html
 
 /**
  * Run the coaster scene.
