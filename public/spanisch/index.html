@@ -15,6 +15,7 @@
   <script defer src="example-data.js"></script>
   <script defer src="example.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="form-help.js"></script>
   <script defer src="quiz.js"></script>
 </head>
 <body class="quiz-page">
@@ -35,8 +36,9 @@
   <main id="quiz">
     <div class="card">
       <header class="card-prompt">
-        <p class="tense" id="tense" lang="es"></p>
+        <details class="learning-help" id="usage"><summary><span id="tense" lang="es"></span> · Verwendung</summary><p id="usage-text"></p><p lang="es" id="usage-example"></p></details>
         <h2 id="question" lang="es"></h2>
+        <details class="learning-help" id="formation"><summary>Formhilfe</summary><strong>Wie bildet man die Form?</strong><p id="formation-rule"></p><strong>Bei diesem Verb</strong><p id="formation-detail"></p></details>
       </header>
 
       <div class="card-content">
@@ -48,15 +50,6 @@
           <label for="answer" id="answer-label">Konjugierte Form</label>
           <input id="answer" lang="es" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false"
             aria-describedby="example-spanish example-german hint feedback" required>
-          <div class="keyboard" id="keyboard" role="group" aria-label="Spanische Sonderzeichen">
-            <button type="button" lang="es">á</button>
-            <button type="button" lang="es">é</button>
-            <button type="button" lang="es">í</button>
-            <button type="button" lang="es">ó</button>
-            <button type="button" lang="es">ú</button>
-            <button type="button" lang="es">ü</button>
-            <button type="button" lang="es">ñ</button>
-          </div>
           <div class="message-area">
             <p id="hint" role="status"></p>
             <p id="feedback" role="status"></p>
