@@ -141,8 +141,10 @@ input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--te
 .card-content { display: grid; align-content: center; padding: clamp(1.15rem, 4vw, 3.2rem) }
 #answer-label { display: block; font-size: 1.25rem; font-weight: 750; letter-spacing: -.027em; margin-bottom: .55rem }
 #answer { font-size: 1.17rem; min-height: 3.25rem; padding: .7rem .75rem }
-.keyboard { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; margin-top: .55rem }
-.keyboard button { min-width: 0; padding: .3rem .1rem; color: var(--teal); font-weight: 650; background: #f8f3e8 }
+.learning-help { align-self: flex-start; max-width: 100%; background: #193940; border-radius: .5rem; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere }
+.learning-help summary { cursor: pointer; padding: .45rem .7rem; min-height: 2rem }
+.learning-help summary:focus-visible { outline: 3px solid #ffcf83; outline-offset: 2px }
+.learning-help p, .learning-help strong { display: block; margin: .25rem .7rem .6rem }
 .card-example {
   margin-bottom: 1.2rem;
   padding: .12rem 0 .12rem .75rem;

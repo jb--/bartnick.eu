@@ -42,6 +42,7 @@ function chooseCard() {
   person.textContent = card.person;
   question.replaceChildren(verb, person);
   tense.textContent = card.tense;
+  showLearningHelp(card);
   const example = cardExample(card);
   document.getElementById('example-spanish').textContent = example.spanish;
   document.getElementById('example-german').textContent = example.german;
@@ -94,13 +95,6 @@ form.addEventListener('submit', event => {
   answer.select();
 });
 
-document.getElementById('keyboard').addEventListener('click', event => {
-  const key = event.target.closest('button');
-  if (!key || answer.readOnly) return;
-  answer.setRangeText(key.textContent, answer.selectionStart, answer.selectionEnd, 'end');
-  answer.focus();
-});
-
 hintButton.onclick = () => {
   const firstAnswer = card.answers[0];
   const letterCount = firstAnswer.replace(/ /g, '').length;
@@ -139,6 +133,7 @@ if (cardsByVerb.length) {
   chooseCard();
   form.hidden = false;
 } else {
+  document.getElementById('formation').hidden = document.getElementById('usage').hidden = true;
   question.textContent = 'Keine passenden Karten';
   document.getElementById('empty').hidden = false;
   document.getElementById('configure').hidden = false;
