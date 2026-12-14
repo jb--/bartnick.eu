@@ -13,6 +13,7 @@ const skipButton = document.getElementById('skip-card');
 const nextButton = document.getElementById('next-card');
 const submit = form.querySelector('button[type="submit"]');
 let card;
+let aiPrompt = '';
 let remainingVerbs = [];
 let hintLetters;
 
@@ -41,6 +42,19 @@ grammarInfo.addEventListener('blur', event => {
 grammarInfo.addEventListener('click', () => grammarDialog.showModal());
 grammarDialog.addEventListener('close', () => grammarInfo.focus({ preventScroll: true }));
 
+const aiChatgpt = document.getElementById('grammar-chatgpt');
+const aiClaude = document.getElementById('grammar-claude');
+const aiStatus = document.getElementById('grammar-copy-status');
+document.getElementById('grammar-copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(aiPrompt);
+    aiStatus.textContent = 'Prompt kopiert.';
+  } catch {
+    aiStatus.textContent = 'Kopieren nicht möglich. Verwende den Claude-Desktop-Link oder erlaube den Zugriff auf die Zwischenablage.';
+  }
+  aiStatus.hidden = false;
+});
+
 function chooseCard() {
   if (!remainingVerbs.length) remainingVerbs = [...cardsByVerb];
   const candidates = remainingVerbs.length > 1
@@ -60,6 +74,11 @@ function chooseCard() {
   tense.textContent = card.tense;
   showLearningHelp(card);
   const example = cardExample(card);
+  aiPrompt = grammarPrompt(card, example);
+  const providerLinks = grammarProviderLinks(aiPrompt);
+  aiChatgpt.href = providerLinks.chatgpt;
+  aiClaude.href = providerLinks.claude;
+  aiStatus.hidden = true;
   document.getElementById('example-spanish').textContent = example.spanish;
   document.getElementById('example-german').textContent = example.german;
 
