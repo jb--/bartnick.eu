@@ -128,7 +128,8 @@ input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--te
     linear-gradient(180deg, #102d3510 12%, #102d3540 39%, #102d35a3 68%, #112c33f2 100%) center / cover,
     url("coast.jpg") 68% center / cover #345960;
 }
-.tense { align-self: flex-start; font-size: .75rem; font-weight: 750; color: #ffe4a8; letter-spacing: .045em }
+.tense-line { display: flex; align-items: center; gap: .25rem }
+.tense { font-size: .75rem; font-weight: 750; color: #ffe4a8; letter-spacing: .045em }
 .card h2 {
   display: grid;
   gap: .55rem;
@@ -141,10 +142,46 @@ input[type="checkbox"] { width: 1.15rem; height: 1.15rem; accent-color: var(--te
 .card-content { display: grid; align-content: center; padding: clamp(1.15rem, 4vw, 3.2rem) }
 #answer-label { display: block; font-size: 1.25rem; font-weight: 750; letter-spacing: -.027em; margin-bottom: .55rem }
 #answer { font-size: 1.17rem; min-height: 3.25rem; padding: .7rem .75rem }
-.learning-help { align-self: flex-start; max-width: 100%; background: #193940; border-radius: .5rem; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere }
-.learning-help summary { cursor: pointer; padding: .45rem .7rem; min-height: 2rem }
-.learning-help summary:focus-visible { outline: 3px solid #ffcf83; outline-offset: 2px }
-.learning-help p, .learning-help strong { display: block; margin: .25rem .7rem .6rem }
+.grammar-info {
+  flex: 0 0 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffe4a8;
+}
+.grammar-info > span {
+  display: grid;
+  place-items: center;
+  width: 1.08rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: .73rem;
+  line-height: 1;
+}
+.grammar-info:not(:disabled):hover { background: #fff8eb18 }
+.grammar-info:focus-visible { outline-color: #ffcf83 }
+.grammar-dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 1rem 2.5rem #182b2840;
+  overflow-wrap: anywhere;
+}
+.grammar-dialog::backdrop { background: #182b2866 }
+.grammar-heading { display: flex; align-items: start; justify-content: space-between; gap: .75rem }
+.grammar-heading h2 { font: 500 1.55rem/1.2 var(--serif) }
+.grammar-close { width: 2.75rem; padding: 0; font-size: 1.25rem }
+.grammar-dialog h3 { margin: .85rem 0 .25rem; font-size: 1rem }
+.grammar-dialog p { color: var(--muted) }
+.grammar-dialog p + p { margin-top: .35rem }
 .card-example {
   margin-bottom: 1.2rem;
   padding: .12rem 0 .12rem .75rem;

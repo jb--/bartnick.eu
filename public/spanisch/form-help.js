@@ -138,23 +138,11 @@ function formHelp(card) {
 }
 
 function showLearningHelp(card) {
-  const formation = document.getElementById('formation');
-  document.getElementById('usage').open = formation.open = false;
   const [description, sample] = tenseUsage[card.tenseKey];
   const help = formHelp(card);
+  document.getElementById('grammar-title').textContent = card.tense;
   document.getElementById('formation-rule').textContent = help.rule;
   document.getElementById('formation-detail').textContent = help.detail;
   document.getElementById('usage-text').textContent = description;
-  function updateExample() {
-    let visible = sample;
-    if (!formation.open) {
-      for (const answer of card.answers) {
-        const words = new RegExp('(?<![a-záéíóúüñ])' + answer + '(?![a-záéíóúüñ])', 'giu');
-        visible = visible.replace(words, '___');
-      }
-    }
-    document.getElementById('usage-example').textContent = visible;
-  }
-  formation.ontoggle = updateExample;
-  updateExample();
+  document.getElementById('usage-example').textContent = sample;
 }
