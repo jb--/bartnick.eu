@@ -35,13 +35,14 @@ test('blanks, retries, correct first grades and skipped occurrences do not log e
   assert.equal(readFirstErrors(storage)[1].buchstabentipp, true);
 });
 
-test('history persists, keeps latest 50, caps free text and can be deleted', () => {
+test('history persists, keeps latest 500, caps free text and can be deleted', () => {
   const storage = makeStorage();
-  for (let i=0; i<53; i++) trackFirstGrade(storage)({...example, versuch:String(i)+'x'.repeat(200)}, false);
-  const list = readFirstErrors(storage);
-  assert.equal(list.length, 50);
+  const now = Date.UTC(2026, 11, 14);
+  for (let i=0; i<503; i++) trackFirstGrade(storage, () => now)({...example, versuch:String(i)+'x'.repeat(200)}, false);
+  const list = readFirstErrors(storage, now);
+  assert.equal(list.length, 500);
   assert.equal(list[0].versuch[0], '3');
-  assert.equal(list[49].versuch.length, 160);
+  assert.equal(list[499].versuch.length, 160);
   storage.clear();
   assert.equal(readFirstErrors(storage).length, 0);
 });
@@ -92,4 +93,25 @@ test('quiz submission and skip drive the local history through the actual event 
   assert.equal(readFirstErrors(storage).length, 1);
   assert.equal(readFirstErrors(storage)[0].versuch, 'hubiera estada');
   assert.equal(readFirstErrors(storage)[0].buchstabentipp, true);
+});
+
+test('28-day retention expires before the boundary, keeps dates and migrates legacy dates only once', () => {
+  const storage = makeStorage();
+  const day = 864e5;
+  const now = Date.UTC(2026, 11, 14, 12);
+  const old = now - 28*day;
+  storage.setItem('spanisch.first-errors.v1', JSON.stringify([
+    {...example, versuch:'legacy'},
+    {...example, versuch:'expired', recordedAt:old-1},
+    {...example, versuch:'boundary', recordedAt:old},
+    {...example, versuch:'newer', recordedAt:now-day}
+  ]));
+  const recent = readFirstErrors(storage, now);
+  assert.equal(JSON.stringify(recent.map(x=>[x.versuch,x.recordedAt])),
+    JSON.stringify([['boundary',old],['newer',now-day],['legacy',now]]));
+  assert.equal(JSON.parse(storage.getItem('spanisch.first-errors.v1')).length, 3);
+  assert.equal(readFirstErrors(storage, now+1).length, 2);
+  assert.equal(readFirstErrors(storage, now+28*day)[0].recordedAt, now);
+  assert.equal(readFirstErrors(storage, now+28*day+1).length, 0);
+  assert.doesNotMatch(firstErrorAnalysisPrompt(recent), /recordedAt|expired/);
 });
