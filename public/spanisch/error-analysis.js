@@ -14,8 +14,6 @@ function renderErrorHistory() {
 }
 
 document.getElementById('copy-error-prompt').addEventListener('click', async () => {
-  renderErrorHistory();
-  if (!errorPromptField.value) return;
   try {
     await navigator.clipboard.writeText(errorPromptField.value);
     errorStatus.textContent = 'Prompt kopiert. Öffne ChatGPT oder Claude und füge ihn dort ein.';
@@ -42,10 +40,4 @@ document.getElementById('clear-first-errors').addEventListener('click', () => {
 window.addEventListener('storage', event => {
   if (event.key === errorHistoryKey || event.key === null) renderErrorHistory();
 });
-errorPreview.addEventListener('toggle', () => {
-  if (errorPreview.open) renderErrorHistory();
-});
-window.addEventListener('pageshow', renderErrorHistory);
-window.addEventListener('focus', renderErrorHistory);
-document.querySelector('[aria-controls="error-panel"]').addEventListener('click', renderErrorHistory);
 renderErrorHistory();
