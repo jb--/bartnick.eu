@@ -431,3 +431,29 @@ td { white-space: nowrap }
   .is-answering .card-content { padding: .8rem 1rem }
   .is-answering .card-example { margin-bottom: .7rem }
 }
+
+.grammar-ai { margin-top: 1rem; border-top: 1px solid var(--line) }
+.grammar-ai-links { display: flex; flex-wrap: wrap; gap: .45rem }
+.grammar-ai-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  padding: .3rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-size: .88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.grammar-ai-links a:hover { background: var(--sidebar) }
+#grammar-claude-help, #grammar-copy-status { margin-top: .25rem; font-size: .82rem }
+.grammar-copy {
+  display: inline-block;
+  padding: 0 .1rem;
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}

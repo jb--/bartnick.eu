@@ -1,5 +1,5 @@
 const cachePrefix = 'bartnick-spanisch-';
-const cacheName = cachePrefix + 'v6';
+const cacheName = cachePrefix + 'v7';
 const scope = self.registration.scope;
 const assets = [
   './',
@@ -9,6 +9,7 @@ const assets = [
   'app.js',
   'quiz.js',
   'form-help.js',
+  'grammar-prompt.js',
   'settings.js',
   'reference.js',
   'conjugation.js',

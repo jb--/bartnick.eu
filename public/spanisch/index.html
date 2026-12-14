@@ -16,6 +16,7 @@
   <script defer src="example.js"></script>
   <script defer src="app.js"></script>
   <script defer src="form-help.js"></script>
+  <script defer src="grammar-prompt.js"></script>
   <script defer src="quiz.js"></script>
 </head>
 <body class="quiz-page">
@@ -83,6 +84,15 @@
       <p id="formation-rule"></p>
       <h3>Bei diesem Verb</h3>
       <p id="formation-detail"></p>
+    </section>
+    <section class="grammar-ai" aria-labelledby="grammar-ai-title">
+      <h3 id="grammar-ai-title">Mit KI vertiefen</h3>
+      <div class="grammar-ai-links">
+        <a id="grammar-chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT <span aria-hidden="true">↗</span></a>
+        <a id="grammar-claude" aria-describedby="grammar-claude-help">Claude <span aria-hidden="true">↗</span></a>
+      </div>
+      <p id="grammar-claude-help">Claude öffnet die Desktop-App. Ohne App: <button type="button" class="grammar-copy" id="grammar-copy">Prompt kopieren</button> und in Claude einfügen.</p>
+      <p id="grammar-copy-status" role="status" hidden></p>
     </section>
   </dialog>
   <dialog class="intro-dialog" id="intro-dialog" aria-labelledby="intro-title">
