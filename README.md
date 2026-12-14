@@ -12,6 +12,13 @@ Statische Website, gehostet über GitHub Pages.
   - `redact/`, `highlight/` — client-side Screenshot-Tools
   - `CNAME` — Custom Domain für GitHub Pages
 
+## Spanisch-Verbtrainer: Fehleranalyse
+
+Der Trainer speichert falsche Erstversuche lokal im Browser: bis zu 500 aus den
+letzten 28 Tagen. In den Einstellungen lässt sich der Analyseprompt ansehen und
+kopieren oder der Verlauf löschen. Beim Öffnen eines KI-Anbieters werden keine
+Übungsdaten automatisch übertragen.
+
 ## Deployment
 
 Push auf `main` → der Workflow `.github/workflows/deploy.yml` lädt `public/`
