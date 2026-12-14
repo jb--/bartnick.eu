@@ -457,3 +457,21 @@ td { white-space: nowrap }
   text-decoration: underline;
   text-underline-offset: .15em;
 }
+
+#error-panel p { margin: .55rem 0 }
+#error-preview label { display: block; margin-top: .55rem; font-size: .9rem }
+#error-prompt {
+  display: block;
+  width: 100%;
+  margin: .35rem 0 .65rem;
+  padding: .6rem;
+  resize: vertical;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+.error-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .7rem }
+.error-actions a { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .3rem }
+.error-actions p { flex-basis: 100% }

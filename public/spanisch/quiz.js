@@ -16,6 +16,9 @@ let card;
 let aiPrompt = '';
 let remainingVerbs = [];
 let hintLetters;
+let hintUsed;
+let gradeFirst;
+let currentExample;
 
 answer.addEventListener('focus', () => {
   if (!answer.readOnly) document.body.classList.add('is-answering');
@@ -73,7 +76,7 @@ function chooseCard() {
   question.replaceChildren(verb, person);
   tense.textContent = card.tense;
   showLearningHelp(card);
-  const example = cardExample(card);
+  const example = currentExample = cardExample(card);
   aiPrompt = grammarPrompt(card, example);
   const providerLinks = grammarProviderLinks(aiPrompt);
   aiChatgpt.href = providerLinks.chatgpt;
@@ -86,6 +89,8 @@ function chooseCard() {
   feedback.textContent = '';
   hint.textContent = '';
   hintLetters = 0;
+  hintUsed = false;
+  gradeFirst = trackFirstGrade();
   answer.value = '';
   answer.readOnly = false;
   answer.removeAttribute('aria-invalid');
@@ -113,9 +118,18 @@ function finishCard(result, message) {
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (answer.readOnly) return;
+  if (answer.readOnly || !answer.value.trim()) return;
   const guess = normaliseAnswer(answer.value, settings.strictAccents);
   const correct = card.answers.some(form => guess === normaliseAnswer(form, settings.strictAccents));
+  gradeFirst({
+    satz: currentExample.spanish,
+    infinitiv: card.verb,
+    person: card.person,
+    zeitform: card.tense,
+    versuch: answer.value,
+    lösungen: card.answers,
+    buchstabentipp: hintUsed
+  }, correct);
   if (correct) {
     finishCard('correct', '¡Bien! Richtig.');
     return;
@@ -140,6 +154,7 @@ hintButton.onclick = () => {
     answer.focus();
     return;
   }
+  hintUsed = true;
   hintLetters++;
   let remaining = hintLetters;
   const pattern = firstAnswer.split(' ').map(word => {

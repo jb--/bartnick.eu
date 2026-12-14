@@ -15,6 +15,8 @@
   <script defer src="app.js"></script>
   <script defer src="reference.js"></script>
   <script defer src="settings.js"></script>
+  <script defer src="first-errors.js"></script>
+  <script defer src="error-analysis.js"></script>
 </head>
 <body>
   <header class="app-header">
@@ -40,6 +42,7 @@
         <button type="button" aria-controls="tense-panel">Zeitformen</button>
         <button type="button" aria-controls="person-panel">Pronomen</button>
         <button type="button" aria-controls="input-panel">Antworten</button>
+        <button type="button" aria-controls="error-panel">Fehler analysieren</button>
       </nav>
 
       <div class="preferences-content">
@@ -93,6 +96,24 @@
           <h2 id="feedback-heading">Antworten</h2>
           <label class="choice switch"><input type="checkbox" id="strict-accents"> Akzente müssen stimmen</label>
           <label class="choice switch"><input type="checkbox" id="hints-enabled"> Tipps während der Übung anbieten</label>
+        </section>
+        <section class="panel" id="error-panel" aria-labelledby="error-heading" hidden>
+          <h2 id="error-heading">Fehler analysieren</h2>
+          <p>Nur falsche Erstversuche werden in diesem Browser gespeichert, maximal 50. Es wird nichts automatisch übertragen.</p>
+          <p id="error-count" tabindex="-1"></p>
+          <details id="error-preview" hidden>
+            <summary>Prompt ansehen</summary>
+            <label for="error-prompt">Analyse-Prompt mit den gespeicherten Eingaben</label>
+            <textarea id="error-prompt" rows="9" readonly></textarea>
+          </details>
+          <div class="error-actions" id="error-actions" hidden>
+            <button type="button" id="copy-error-prompt">Prompt kopieren</button>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT <span aria-hidden="true">↗</span></a>
+            <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude <span aria-hidden="true">↗</span></a>
+            <button type="button" id="clear-first-errors">Verlauf löschen</button>
+            <p class="setting-note">Du entscheidest, ob du den kopierten Prompt in einen KI-Chat einfügst.</p>
+          </div>
+          <p id="error-status" role="status"></p>
         </section>
       </div>
     </form>
