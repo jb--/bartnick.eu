@@ -4,6 +4,8 @@ const form = document.getElementById('answer-form');
 const answer = document.getElementById('answer');
 const question = document.getElementById('question');
 const tense = document.getElementById('tense');
+const grammarInfo = document.getElementById('grammar-info');
+const grammarDialog = document.getElementById('grammar-dialog');
 const feedback = document.getElementById('feedback');
 const hint = document.getElementById('hint');
 const hintButton = document.getElementById('hint-button');
@@ -18,12 +20,26 @@ answer.addEventListener('focus', () => {
   if (!answer.readOnly) document.body.classList.add('is-answering');
 });
 form.addEventListener('focusout', event => {
-  if (!form.contains(event.relatedTarget)) document.body.classList.remove('is-answering');
+  if (!grammarDialog.open && event.relatedTarget !== grammarInfo && !form.contains(event.relatedTarget)) {
+    document.body.classList.remove('is-answering');
+  }
 });
 // Keep touch controls in place until their click has been handled.
 form.addEventListener('pointerdown', event => {
   if (event.target.closest('button') && document.activeElement === answer) event.preventDefault();
 });
+
+// Keep the compact answering layout in place when opening the help.
+grammarInfo.addEventListener('pointerdown', event => {
+  if (document.activeElement === answer) event.preventDefault();
+});
+grammarInfo.addEventListener('blur', event => {
+  if (!grammarDialog.open && !form.contains(event.relatedTarget)) {
+    document.body.classList.remove('is-answering');
+  }
+});
+grammarInfo.addEventListener('click', () => grammarDialog.showModal());
+grammarDialog.addEventListener('close', () => grammarInfo.focus({ preventScroll: true }));
 
 function chooseCard() {
   if (!remainingVerbs.length) remainingVerbs = [...cardsByVerb];
@@ -133,7 +149,7 @@ if (cardsByVerb.length) {
   chooseCard();
   form.hidden = false;
 } else {
-  document.getElementById('formation').hidden = document.getElementById('usage').hidden = true;
+  document.getElementById('tense-line').hidden = true;
   question.textContent = 'Keine passenden Karten';
   document.getElementById('empty').hidden = false;
   document.getElementById('configure').hidden = false;

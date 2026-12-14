@@ -36,9 +36,11 @@
   <main id="quiz">
     <div class="card">
       <header class="card-prompt">
-        <details class="learning-help" id="usage"><summary><span id="tense" lang="es"></span> · Verwendung</summary><p id="usage-text"></p><p lang="es" id="usage-example"></p></details>
+        <div class="tense-line" id="tense-line">
+          <span class="tense" id="tense" lang="es"></span>
+          <button type="button" class="grammar-info" id="grammar-info" aria-label="Grammatikhilfe" aria-haspopup="dialog"><span aria-hidden="true">i</span></button>
+        </div>
         <h2 id="question" lang="es"></h2>
-        <details class="learning-help" id="formation"><summary>Formhilfe</summary><strong>Wie bildet man die Form?</strong><p id="formation-rule"></p><strong>Bei diesem Verb</strong><p id="formation-detail"></p></details>
       </header>
 
       <div class="card-content">
@@ -66,6 +68,23 @@
       </div>
     </div>
   </main>
+  <dialog class="grammar-dialog" id="grammar-dialog" aria-labelledby="grammar-title">
+    <div class="grammar-heading">
+      <h2 id="grammar-title" lang="es"></h2>
+      <form method="dialog"><button class="grammar-close" type="submit" aria-label="Schließen" autofocus>×</button></form>
+    </div>
+    <section>
+      <h3>Wann verwendet man die Form?</h3>
+      <p id="usage-text"></p>
+      <p lang="es" id="usage-example"></p>
+    </section>
+    <section>
+      <h3>Wie bildet man die Form?</h3>
+      <p id="formation-rule"></p>
+      <h3>Bei diesem Verb</h3>
+      <p id="formation-detail"></p>
+    </section>
+  </dialog>
   <dialog class="intro-dialog" id="intro-dialog" aria-labelledby="intro-title">
     <h2 id="intro-title">Spanisch üben</h2>
     <p>Ergänze die richtige Verbform im Beispielsatz und tippe auf „Prüfen“. Unter „Tipp“ bekommst du Hilfe, mit „Nächste Karte“ geht es weiter.</p>
