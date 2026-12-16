@@ -10,9 +10,16 @@ a:hover,button:hover{color:var(--red)}
 small{font:bold 14px/1.4 system-ui;letter-spacing:1.6px;text-transform:uppercase}
 .cover,.hero,.card,.prep{display:grid;grid-template-columns:45% 55%;align-items:center}
 .cover,.hero,.card,aside,figure{border:var(--line);border-radius:28px;overflow:hidden;box-shadow:5px 6px var(--ink);margin:0 0 42px}
-.cover{background:radial-gradient(#eea922 1px,transparent 1.4px) 0 0/9px 9px,var(--gold)}
-.cover img{height:100%;border-left:var(--line)}
-.cover div,.hero div,.card div{padding:clamp(24px,4vw,60px);z-index:1}
+.cover{position:relative;isolation:isolate;aspect-ratio:2.4;background:#15332c;color:#fff9eb;text-shadow:0 2px 6px #101917}
+.cover picture,.cover:before{position:absolute;inset:0}
+.cover:before{content:"";z-index:1;background:linear-gradient(90deg,#061d1bd9,#08191491 34%,transparent 51%)}
+.cover img{height:100%}
+.cover em{color:#ffdc62;text-shadow:2px 3px 0 #67321a}
+.cover small{font-size:clamp(11px,1.2vw,14px)}
+.cover div{padding:0 1vw 0 min(4vw,48px);z-index:2}
+.cover h1{margin:min(1vw,14px) 0}
+.cover p{font-size:clamp(14px,1.55vw,19px);line-height:1.4;margin-top:1.3em}
+.hero div,.card div{padding:clamp(24px,4vw,60px);z-index:1}
 h1,h2{font-family:Georgia,serif;font-weight:900;letter-spacing:-.055em;line-height:1.03;margin:16px 0}
 h1{font-size:clamp(62px,8.6vw,108px);line-height:.91}
 em{color:var(--red);text-shadow:3px 3px #fff3cc}
@@ -45,9 +52,15 @@ footer{font-size:16px}
 @media(max-width:760px){
 body{font-size:16px}header a:first-child,figcaption{font-size:21px}header small{display:none}
 .cover,.hero,.card,.prep{grid-template-columns:100%;gap:0}
-.cover img{height:auto;border-left:0;border-top:var(--line)}
+.cover{aspect-ratio:auto;text-align:center;background:linear-gradient(#071c1cef,#071c1c92 44%,transparent 75%),url(abend.webp) left center/auto 100% no-repeat #15332c}
+.cover picture{position:static;align-self:end;z-index:1}
+.cover img{height:auto}
+.cover:before{display:none}
+.cover div{padding:26px 15px 0}
+.cover h1{margin:10px 0}
+.cover p{margin:16px auto 0;font-size:16px}
 .cover h1{font-size:18vw}.cover h1 br{display:none}.cover h1 em{display:block}
-.cover div{padding-bottom:24px}.hero h1{font-size:15vw}
+.hero h1{font-size:15vw}
 .hero img,.card img{border:0;border-top:var(--line);height:60vw}
 .card img{border:0;border-bottom:var(--line)}
 small{font-size:12px}aside{padding:12px 22px 24px}
