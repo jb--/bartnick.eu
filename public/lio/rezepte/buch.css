@@ -54,3 +54,6 @@ small{font-size:12px}aside{padding:12px 22px 24px}
 .prep{margin-top:36px}header,footer{font-size:14px}
 }
 @media print{header,footer,figure,#clock,.hero img,.hero p{display:none}body{font-size:12pt}main{width:100%}.hero,.prep{display:block;margin:0}aside,.hero{box-shadow:none;border:0;transform:none;margin:0}aside,.hero div,label{padding:4px}li{margin:14px 0}.hero h1,h2{font-size:24pt}br{display:none}.hero h1 br{display:inline}}
+.cover h1 span{display:block;font-size:min(5vw,60px);line-height:1.15;white-space:nowrap}
+@media(max-width:760px){.cover h1 span{font-size:10.8vw}}
+@media(max-width:480px){header,footer{flex-wrap:wrap}header a:last-child:not(:first-child){white-space:nowrap}}
