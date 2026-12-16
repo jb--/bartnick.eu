@@ -11,7 +11,7 @@ small{font:bold 14px/1.4 system-ui;letter-spacing:1.6px;text-transform:uppercase
 .cover,.hero,.card,.prep{display:grid;grid-template-columns:45% 55%;align-items:center}
 .cover,.hero,.card,aside,figure{border:var(--line);border-radius:28px;overflow:hidden;box-shadow:5px 6px var(--ink);margin:0 0 42px}
 .cover{background:radial-gradient(#eea922 1px,transparent 1.4px) 0 0/9px 9px,var(--gold)}
-.cover img{align-self:end;width:110%;margin-left:-10%}
+.cover img{height:100%;border-left:var(--line)}
 .cover div,.hero div,.card div{padding:clamp(24px,4vw,60px);z-index:1}
 h1,h2{font-family:Georgia,serif;font-weight:900;letter-spacing:-.055em;line-height:1.03;margin:16px 0}
 h1{font-size:clamp(62px,8.6vw,108px);line-height:.91}
@@ -45,9 +45,9 @@ footer{font-size:16px}
 @media(max-width:760px){
 body{font-size:16px}header a:first-child,figcaption{font-size:21px}header small{display:none}
 .cover,.hero,.card,.prep{grid-template-columns:100%;gap:0}
-.cover img{width:100%;margin:0}
+.cover img{height:auto;border-left:0;border-top:var(--line)}
 .cover h1{font-size:18vw}.cover h1 br{display:none}.cover h1 em{display:block}
-.cover div{padding-bottom:8px}.hero h1{font-size:15vw}
+.cover div{padding-bottom:24px}.hero h1{font-size:15vw}
 .hero img,.card img{border:0;border-top:var(--line);height:60vw}
 .card img{border:0;border-bottom:var(--line)}
 small{font-size:12px}aside{padding:12px 22px 24px}
