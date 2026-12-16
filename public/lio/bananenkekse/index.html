@@ -1,0 +1,43 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bananenkekse mit Apfel und Schoko – Lios Rezepte</title>
+<link rel="stylesheet" href="../rezepte/buch.css">
+<body><main>
+<header><a href="../rezepte/">🍪 Lios Rezepte</a><a href="../rezepte/">← Alle Rezepte</a></header>
+<section class="hero"><div><small>★ Rezept 01</small><h1>Bananen-<br>kekse</h1><h2>mit Apfel und Schoko</h2><p>Die Banane hält alles zusammen. Die Apfelstückchen drücken wir zum Schluss oben drauf.</p><b>180 °C &nbsp; • &nbsp; 10 Minuten Backzeit</b></div>
+<img src="../rezepte/kekse.webp" alt="Nahaufnahme der Bananenkekse mit Schokolade und Apfelwürfeln"></section>
+<section class="prep">
+<aside><h2>Zutaten</h2>
+<label><input type="checkbox"><span>4 Bananen</span></label>
+<label><input type="checkbox"><span>200 g Haferflocken</span></label>
+<label><input type="checkbox"><span>50 g kleine Schokostückchen</span></label>
+<label><input type="checkbox"><span>1 Apfel</span></label>
+<p><strong>Lust auf anderes Obst?</strong><br>Probier statt des Apfels eine andere Frucht. Für einen Mix nimm von jeder Sorte ein Stück Obst.</p></aside>
+<article><h2>So geht’s</h2><ol>
+<li><strong>Ofen an!</strong> Heize den Backofen auf 180 °C vor und leg Backpapier auf ein Blech.</li>
+<li><strong>Bananen zerdrücken.</strong> Schäle die Bananen und zerdrücke sie mit einer Gabel in einer großen Schüssel.</li>
+<li><strong>Alles verrühren.</strong> Gib die Haferflocken und die Schokostückchen zum Bananenmus und rühre kräftig um.</li>
+<li><strong>Kekse formen.</strong> Setz mit einem Löffel kleine Häufchen aufs Blech und drück sie flach. Wasch und entkerne den Apfel. Schneide ihn in kleine Würfel und drück sie in die Kekse.</li>
+<li><strong>Ab in den Ofen.</strong> Backe die Kekse 10 Minuten. Lass dir beim heißen Blech helfen und lass die Kekse kurz abkühlen.</li></ol>
+<div id="clock" hidden><button class="btn" id="start">Timer starten · 10:00</button> <button id="reset">Zurücksetzen</button><div role="status"></div></div>
+</article></section>
+<figure><img src="../rezepte/ofen.webp" alt="Unser Blech mit Bananenkeksen im beleuchteten Backofen"><figcaption>So sah’s bei uns im Ofen aus!</figcaption></figure>
+<footer><a href="../rezepte/">← Zurück zu Lios Rezepten</a> <button onclick="print()">Rezept drucken</button></footer>
+</main><script>
+const clock=document.querySelector('#clock'), run=clock.querySelector('#start'), statusLine=clock.querySelector('[role=status]');
+clock.hidden=false;
+let remaining=600000, end=0, interval;
+function update(){
+ if(end) remaining=Math.max(0,end-Date.now());
+ const s=Math.ceil(remaining/1000);
+ run.textContent=(end?'Pause':remaining===600000?'Timer starten':'Weiter')+' · '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ if(!remaining){
+  stopTimer();statusLine.textContent='Zeit ist um! Schau nach den Keksen.';run.textContent='Erneut starten · 10:00';remaining=600000;
+ }
+}
+function stopTimer(){clearInterval(interval);end=0}
+run.onclick=()=>{
+ if(end){update();stopTimer()}else{statusLine.textContent='';end=Date.now()+remaining;interval=setInterval(update,250)}
+ update()
+};
+clock.querySelector('#reset').onclick=()=>{stopTimer();remaining=600000;statusLine.textContent='';update()};
+</script></body></html>
